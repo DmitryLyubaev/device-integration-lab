@@ -14,6 +14,7 @@ builder.Services.AddOptions<FeedOptions>()
     .Bind(builder.Configuration.GetSection(FeedOptions.Section))
     .Validate(o => o.ReplayWindow >= 1, "Feed:ReplayWindow must be at least 1.")
     .Validate(o => o.SubscriberCapacity >= o.ReplayWindow + 3, "Feed:SubscriberCapacity must be at least ReplayWindow + 3.")
+    .Validate(o => o.ResumeTimeoutMs > 0, "Feed:ResumeTimeoutMs must be positive.")
     .ValidateOnStart();
 
 builder.Services.AddSingleton(TimeProvider.System);
@@ -30,6 +31,8 @@ builder.Services.AddHostedService<ReaderLoop>();
 
 var app = builder.Build();
 
+app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(15) });
+app.Map("/feed", FeedEndpoint.HandleAsync);
 app.MapDemoEndpoints();
 
 app.Run();

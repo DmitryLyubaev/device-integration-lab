@@ -10,13 +10,15 @@ namespace DeviceLab.Tests;
 /// The whole app in memory with the reader in manual mode: nothing is emitted unless a test asks.
 /// Create one per test so each test gets a fresh log.
 /// </summary>
-public sealed class LabFactory(int replayWindow = 50, int subscriberCapacity = 256) : WebApplicationFactory<Program>
+public sealed class LabFactory(int replayWindow = 50, int subscriberCapacity = 256, int resumeTimeoutMs = 5000)
+    : WebApplicationFactory<Program>
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("Reader:Mode", "Manual");
         builder.UseSetting("Feed:ReplayWindow", replayWindow.ToString());
         builder.UseSetting("Feed:SubscriberCapacity", subscriberCapacity.ToString());
+        builder.UseSetting("Feed:ResumeTimeoutMs", resumeTimeoutMs.ToString());
     }
 
     public ReaderService Reader => Services.GetRequiredService<ReaderService>();

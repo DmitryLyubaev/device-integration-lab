@@ -8,4 +8,7 @@ public sealed class FeedHooks
     /// and before the subscriber is registered.
     /// </summary>
     public Action? AfterHistoryCopied { get; set; }
+
+    /// <summary>Runs after a feed connection has released its subscription.</summary>
+    public Action? SubscriptionDisposed { get; set; }
 }

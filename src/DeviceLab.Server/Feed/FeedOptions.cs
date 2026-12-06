@@ -9,4 +9,7 @@ public sealed class FeedOptions
 
     /// <summary>Per-browser queue size. Must hold a full replay plus its markers.</summary>
     public int SubscriberCapacity { get; set; } = 256;
+
+    /// <summary>How long a new connection may take to send its resume frame.</summary>
+    public int ResumeTimeoutMs { get; set; } = 5000;
 }
