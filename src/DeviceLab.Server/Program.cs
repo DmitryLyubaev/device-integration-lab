@@ -31,6 +31,8 @@ builder.Services.AddHostedService<ReaderLoop>();
 
 var app = builder.Build();
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(15) });
 app.Map("/feed", FeedEndpoint.HandleAsync);
 app.MapDemoEndpoints();

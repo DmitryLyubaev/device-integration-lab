@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "rootDir": "src/DeviceLab.Server/viewer",
+    "outDir": "src/DeviceLab.Server/wwwroot/js",
+    "sourceMap": true
+  },
+  "include": ["src/DeviceLab.Server/viewer/**/*.ts"]
+}

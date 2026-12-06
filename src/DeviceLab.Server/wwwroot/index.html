@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Device feed recovery</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Device feed recovery</h1>
+    <span class="meta"><span id="device-id">…</span> · <span id="window-info"></span></span>
+  </header>
+
+  <section class="panel status-row">
+    <output id="status" data-state="connecting"><span class="dot"></span><span id="status-text">Connecting…</span></output>
+    <dl class="counters">
+      <div><dt>Replayed</dt><dd id="counter-replayed">0</dd></div>
+      <div><dt>Duplicates discarded</dt><dd id="counter-duplicates">0</dd></div>
+      <div><dt>Missing readings</dt><dd id="counter-gaps">0</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel last">
+    <span class="label">Last accepted</span>
+    <span>#<b id="last-seq">–</b></span>
+    <span>x <b id="last-x">–</b></span>
+    <span>y <b id="last-y">–</b></span>
+    <span><b id="last-t">–</b></span>
+  </section>
+
+  <section class="controls">
+    <button id="btn-drop" type="button">Drop connection</button>
+    <button id="btn-drop-long" type="button">Drop past window</button>
+    <button id="btn-reconnect" type="button" hidden>Reconnect</button>
+  </section>
+
+  <main class="layout">
+    <figure class="panel">
+      <svg id="plot" role="img" aria-label="Reader path on the floor plan"></svg>
+      <figcaption>
+        <span class="key expected"></span>expected path
+        <span class="key live"></span>live
+        <span class="key replayed"></span>replayed
+        <span class="key gap"></span>unavailable
+      </figcaption>
+    </figure>
+    <aside class="panel">
+      <h2>Events</h2>
+      <ol id="events"></ol>
+    </aside>
+  </main>
+</body>
+</html>

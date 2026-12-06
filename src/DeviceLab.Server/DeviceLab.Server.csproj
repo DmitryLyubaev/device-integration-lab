@@ -2,8 +2,19 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../..'))</RepoRoot>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ViewerSource Include="viewer/**/*.ts" />
+    <None Remove="viewer/**" />
+    <Content Remove="viewer/**" />
+  </ItemGroup>
+
+  <!-- Compiles viewer/*.ts into wwwroot/js with tsc whenever a source file changed. -->
+  <Target Name="BuildViewer" BeforeTargets="Build" Inputs="@(ViewerSource);$(RepoRoot)/tsconfig.json" Outputs="wwwroot/js/main.js">
+    <Error Condition="!Exists('$(RepoRoot)/node_modules/typescript')" Text="Run npm ci in the repository root first (the viewer is compiled with tsc)." />
+    <Exec Command="npm run build" WorkingDirectory="$(RepoRoot)" />
+  </Target>
 
 </Project>
