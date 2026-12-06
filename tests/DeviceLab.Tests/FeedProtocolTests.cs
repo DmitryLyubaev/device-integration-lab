@@ -76,7 +76,10 @@ public class FeedProtocolTests
         lab.Hooks.AfterHistoryCopied = () =>
         {
             lab.Hooks.AfterHistoryCopied = null;
-            Task.Run(() => lab.Reader.EmitNext()).Wait(TimeSpan.FromMilliseconds(500));
+            using var started = new ManualResetEventSlim();
+            var emit = Task.Run(() => { started.Set(); lab.Reader.EmitNext(); });
+            Assert.True(started.Wait(TimeSpan.FromSeconds(10)), "emitting thread never started");
+            Assert.False(emit.Wait(TimeSpan.FromMilliseconds(500)), "append was not held by the subscribe lock");
         };
 
         await using var client = await FeedClient.ConnectAsync(lab, new Resume("reader-01", lab.Log.StreamId, 10));

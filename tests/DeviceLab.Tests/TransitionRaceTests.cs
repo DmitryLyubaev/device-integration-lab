@@ -21,7 +21,11 @@ public class TransitionRaceTests
         hooks.AfterHistoryCopied = () =>
         {
             hooks.AfterHistoryCopied = null; // one shot
-            var emit = Task.Run(() => log.Append(PathModel.At));
+            using var started = new ManualResetEventSlim();
+            var emit = Task.Run(() => { started.Set(); log.Append(PathModel.At); });
+            // Only start the clock once the other thread is about to append, so a slow thread pool
+            // cannot make "the append did not finish" look like proof of the lock.
+            Assert.True(started.Wait(TimeSpan.FromSeconds(10)), "emitting thread never started");
             // A correct log holds its lock here, so this append cannot finish until Subscribe returns.
             appendFinished = emit.Wait(TimeSpan.FromMilliseconds(500));
         };
