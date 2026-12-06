@@ -4,9 +4,12 @@
   "description": "Viewer build for the device feed recovery lab",
   "license": "MIT",
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "tsc -p tsconfig.json",
+    "demo:gif": "node scripts/make-gif.mjs artifacts/demo-frames docs/media/demo.gif 640 250"
   },
   "devDependencies": {
+    "gifenc": "1.0.3",
+    "pngjs": "7.0.0",
     "typescript": "5.9.3"
   }
 }
