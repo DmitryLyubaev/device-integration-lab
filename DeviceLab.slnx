@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DeviceLab.Server/DeviceLab.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DeviceLab.Tests/DeviceLab.Tests.csproj" />
+  </Folder>
+</Solution>
